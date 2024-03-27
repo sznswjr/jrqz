@@ -1,0 +1,6 @@
+# baseURL = 'https://jrqz-site-sznswjr-2764a532e2c9057af3ad1275767b35b7989c5b8bae339.gitlab.io/jrqz_site'
+# baseURL = 'https://example.org/'
+baseURL = 'https://sznswjr.gitlab.io/jrqz/'
+languageCode = 'zh-cn'
+title = 'JRQZ的个人网站'
+theme = 'ananke'
