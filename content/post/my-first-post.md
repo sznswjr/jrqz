@@ -11,4 +11,4 @@ draft = false
 
 Hello world!
 
-![图片](/img/jrqz/trails_in_the_sky_sc.jpg)
+![图片](/jrqz/img/jrqz/trails_in_the_sky_sc.jpg)
