@@ -9,6 +9,10 @@ draft = false
 
 ## JRQZ的第一篇博客
 
-Hello world!
+蔚蓝天空——
+
+将一切吞噬——
+
+即使如此命运的齿轮也不会停止转动——
 
 ![图片](/jrqz/img/jrqz/trails_in_the_sky_sc.jpg)
