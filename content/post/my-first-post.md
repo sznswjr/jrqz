@@ -9,4 +9,6 @@ draft = false
 
 ## JRQZ的第一篇博客
 
+Hello world!
+
 ![图片](/img/jrqz/trails_in_the_sky_sc.jpg)
