@@ -40,5 +40,5 @@ enableRobotsTXT = true
   recent_posts_number = 3
 
 [[params.ananke_socials]]
-name = "twitter"
-url = "https://space.bilibili.com/244100184"
+name = "gitlab"
+url = "https://gitlab.com/sznswjr/"

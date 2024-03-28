@@ -4,14 +4,6 @@ date = 2024-03-27T21:10:39+08:00
 draft = false
 +++
 
-蔚蓝天空——
-
-将一切吞噬——
-
-即使如此命运的齿轮也不会停止转动——
-
-![图片](/jrqz/img/jrqz/trails_in_the_sky_sc.jpg)
-
 ##  C++数据结构用法
 
 ### Lambda 表达式

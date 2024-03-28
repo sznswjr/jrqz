@@ -4,6 +4,8 @@ date = 2024-03-26T20:32:47+08:00
 categories = [
     "hugo",
 ]
+featured_image = '/img/jrqz/trails_in_the_sky_sc.jpg'
+toc = true
 draft = false
 +++
 
