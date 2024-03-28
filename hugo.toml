@@ -22,7 +22,7 @@ enableRobotsTXT = true
   [languages.zh]
     title = "JRQZ的空间"
     weight = 2
-    contentDir = "content/posts"
+    contentDir = "content/zh"
 
 [sitemap]
   changefreq = "monthly"
