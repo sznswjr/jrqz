@@ -1,12 +1,96 @@
 +++
-title = 'Algorithm_notes'
+title = '算法题笔记'
 date = 2024-03-27T21:10:39+08:00
 draft = false
 +++
 
-## JRQZ的算法题笔记
+蔚蓝天空——
+
+将一切吞噬——
+
+即使如此命运的齿轮也不会停止转动——
 
 ![图片](/jrqz/img/jrqz/trails_in_the_sky_sc.jpg)
+
+##  C++数据结构用法
+
+### Lambda 表达式
+
+Lambda 表达式的基本语法如下：
+
+```cpp
+cppCopy code[ capture_clause ] ( parameters ) -> return_type {
+    function_body
+}
+```
+
+- **capture_clause**：捕获列表，定义了 Lambda 函数体外部变量的访问权限。可以捕获外部作用域中的变量，包括值捕获和引用捕获。
+- **parameters**：参数列表，与普通函数的参数列表相同。如果没有参数，可以省略或保留空括号 `()`。
+- **return_type**：返回类型。在大多数情况下，Lambda 的返回类型可以被自动推导，可省略 `-> return_type` 部分。
+- **function_body**：函数体，包含了 Lambda 表达式的执行代码。
+
+捕获模式
+
+- **[ ]**：不捕获任何外部变量。
+- **[=]**：以值的方式捕获外部作用域中的所有变量。
+- **[&]**：以引用的方式捕获外部作用域中的所有变量。
+- **[var]**：以值的方式捕获单个变量 `var`。
+- **[&var]**：以引用的方式捕获单个变量 `var`。
+- **[=, &var]**：以值的方式捕获所有外部变量，但 `var` 变量以引用方式捕获。
+- **[&, var]**：以引用的方式捕获所有外部变量，但 `var` 变量以值方式捕获。
+
+### 获取字符串字串
+
+在 C++ 中，可以使用 `std::string` 类的成员函数 `substr` 来获取字符串的子串。`substr` 函数返回一个字符串对象，该对象包含原字符串中指定位置开始的特定长度的字符。
+
+#### substr 函数原型
+
+`substr` 函数的原型如下：
+
+```
+cppCopy code
+string substr(size_t pos = 0, size_t len = npos) const;
+```
+
+- **pos**：一个 `size_t` 类型的值，表示子串开始的位置，默认值为 0。
+- **len**：一个 `size_t` 类型的值，表示子串的长度。默认值 `npos` 表示直到字符串的末尾。
+
+## 链表&数组
+
+### 长度最小的子数组
+
+给定一个含有 `n` 个正整数的数组和一个正整数 `target` **。**
+
+找出该数组中满足其总和大于等于 `target` 的长度最小的 **连续子数组**
+
+`[numsl, numsl+1, ..., numsr-1, numsr]` ，并返回其长度**。**如果不存在符合条件的子数组，返回 `0` 。
+
+滑动窗口法
+
+```cpp
+class Solution {
+public:
+    int minSubArrayLen(int s, vector<int>& nums) {
+        int n = nums.size();
+        if (n == 0) {
+            return 0;
+        }
+        int ans = INT_MAX;
+        int start = 0, end = 0;
+        int sum = 0;
+        while (end < n) {
+            sum += nums[end];
+            while (sum >= s) {
+                ans = min(ans, end - start + 1);
+                sum -= nums[start];
+                start++;
+            }
+            end++;
+        }
+        return ans == INT_MAX ? 0 : ans;
+    }
+};
+```
 
 ### 相交链表
 
@@ -149,48 +233,9 @@ public:
 };
 ```
 
-### Lambda 表达式
-
-Lambda 表达式的基本语法如下：
-
-```cpp
-cppCopy code[ capture_clause ] ( parameters ) -> return_type {
-    function_body
-}
-```
-
-- **capture_clause**：捕获列表，定义了 Lambda 函数体外部变量的访问权限。可以捕获外部作用域中的变量，包括值捕获和引用捕获。
-- **parameters**：参数列表，与普通函数的参数列表相同。如果没有参数，可以省略或保留空括号 `()`。
-- **return_type**：返回类型。在大多数情况下，Lambda 的返回类型可以被自动推导，可省略 `-> return_type` 部分。
-- **function_body**：函数体，包含了 Lambda 表达式的执行代码。
-
-捕获模式
-
-- **[ ]**：不捕获任何外部变量。
-- **[=]**：以值的方式捕获外部作用域中的所有变量。
-- **[&]**：以引用的方式捕获外部作用域中的所有变量。
-- **[var]**：以值的方式捕获单个变量 `var`。
-- **[&var]**：以引用的方式捕获单个变量 `var`。
-- **[=, &var]**：以值的方式捕获所有外部变量，但 `var` 变量以引用方式捕获。
-- **[&, var]**：以引用的方式捕获所有外部变量，但 `var` 变量以值方式捕获。
-
-### 获取字符串字串
-
-在 C++ 中，可以使用 `std::string` 类的成员函数 `substr` 来获取字符串的子串。`substr` 函数返回一个字符串对象，该对象包含原字符串中指定位置开始的特定长度的字符。
-
-### substr 函数原型
-
-`substr` 函数的原型如下：
-
-```
-cppCopy code
-string substr(size_t pos = 0, size_t len = npos) const;
-```
-
-- **pos**：一个 `size_t` 类型的值，表示子串开始的位置，默认值为 0。
-- **len**：一个 `size_t` 类型的值，表示子串的长度。默认值 `npos` 表示直到字符串的末尾。
-
 ### 统计目标成绩的出现次数
+
+二分查找，上下边界
 
 ```CPP
 class Solution {
@@ -225,6 +270,8 @@ public:
 
 某班级 n 位同学的学号为 0 ~ n-1。点名结果记录于升序数组 `records`。假定仅有一位同学缺席，请返回他的学号。
 
+二分查找
+
 特殊情况：最后一名学生缺席
 
 ```cpp
@@ -238,6 +285,275 @@ public:
             else j = m - 1;
         }
         return i;
+    }
+};
+```
+
+### 库存余量最少的 `cnt` 个商品余量
+
+仓库管理员以数组 `stock` 形式记录商品库存表，其中 `stock[i]` 表示对应商品库存余量。请返回库存余量最少的 `cnt` 个商品余量，返回 **顺序不限**。
+
+快速排序+哨兵选择
+
+```cpp
+class Solution {
+public:
+    vector<int> inventoryManagement(vector<int>& stock, int cnt) {
+        if (cnt >= stock.size()) return stock;
+        return quickSort(stock, cnt, 0, stock.size() - 1);
+    }
+private:
+    vector<int> quickSort(vector<int>& stock, int cnt, int l, int r) {
+        int i = l, j = r;
+        while (i < j) {
+            while (i < j && stock[j] >= stock[l]) j--;
+            while (i < j && stock[i] <= stock[l]) i++;
+            swap(stock[i], stock[j]);
+        }
+        swap(stock[i], stock[l]);
+        if (i > cnt) return quickSort(stock, cnt, l, i - 1);
+        if (i < cnt) return quickSort(stock, cnt, i + 1, r);
+        vector<int> res;
+        res.assign(stock.begin(), stock.begin() + cnt);
+        return res;
+    }
+};
+
+```
+
+### 数据流中的中位数
+
+使用最小、最大堆
+
+坑：容器.size()是无符号long
+
+```cpp
+class MedianFinder {
+public:
+    /** initialize your data structure here. */
+    MedianFinder() {
+        maxH.push(INT_MIN);
+        minH.push(INT_MAX);
+    }
+    
+    void addNum(int num) {
+        if(num<=maxH.top()) {
+            maxH.push(num);
+        }
+        else {
+            minH.push(num);
+        }
+        if(maxH.size()>minH.size()+1) {
+            minH.push(maxH.top());
+            maxH.pop();
+        }
+        if(minH.size()>maxH.size()+1) {
+            maxH.push(minH.top());
+            minH.pop();
+        }
+
+        return;
+    }
+    
+    double findMedian() {
+        if(maxH.size()!=minH.size()) return maxH.size()>minH.size()? maxH.top() : minH.top();
+        return (minH.top()+maxH.top())/2.0;
+
+    }
+private:
+    priority_queue<int> maxH;
+    priority_queue<int, vector<int>, greater<int>> minH;
+};
+
+/**
+ * Your MedianFinder object will be instantiated and called as such:
+ * MedianFinder* obj = new MedianFinder();
+ * obj->addNum(num);
+ * double param_2 = obj->findMedian();
+ */
+```
+
+### 文物朝代判断
+
+展览馆展出来自 13 个朝代的文物，每排展柜展出 5 个文物。某排文物的摆放情况记录于数组 `places`，其中 `places[i]` 表示处于第 `i` 位文物的所属朝代编号。其中，编号为 0 的朝代表示未知朝代。请判断并返回这排文物的所属朝代编号是否连续（如遇未知朝代可算作连续情况）。
+
+无重复，最大朝代-最小朝代<5
+
+哈希集合
+
+```
+class Solution {
+public:
+    bool checkDynasty(vector<int>& places) {
+        unordered_set<int> repeat;
+        int ma = 0, mi = 14;
+        for(int place : places) {
+            if(place == 0) continue; // 跳过未知朝代
+            ma = max(ma, place); // 最大编号朝代
+            mi = min(mi, place); // 最小编号朝代
+            if(repeat.find(place) != repeat.end()) return false; // 若有重复，提前返回 false
+            repeat.insert(place); // 添加此朝代至 Set
+        }
+        return ma - mi < 5; // 最大编号朝代 - 最小编号朝代 < 5 则连续
+    }
+};
+```
+
+### 文件组合
+
+待传输文件被切分成多个部分，按照原排列顺序，每部分文件编号均为一个 **正整数**（至少含有两个文件）。传输要求为：连续文件编号总和为接收方指定数字 `target` 的所有文件。请返回所有符合该要求的文件传输组合列表。
+
+**注意**，返回时需遵循以下规则：
+
+- 每种组合按照文件编号 **升序** 排列；
+- 不同组合按照第一个文件编号 **升序** 排列。
+
+```cpp
+class Solution {
+public:
+    vector<vector<int>> fileCombination(int target) {
+        int left=1, right=2, tmp=3;
+        vector<vector<int>> ans;
+        while(left<right) {
+            if(tmp<target) tmp+=(++right);
+            else if(tmp>target) tmp-=(left++);
+            else {
+                vector<int> line;
+                for(int i=left; i<=right; ++i) {
+                    line.push_back(i);
+                }
+                ans.push_back(line);
+                tmp+=(++right);
+            }
+        }
+
+        return ans;
+    }
+};
+```
+
+### 查找和最小的K对数字
+
+自定义优先级队列
+
+```cpp
+class Solution {
+public:
+    vector<vector<int>> kSmallestPairs(vector<int>& nums1, vector<int>& nums2, int k) {
+        auto cmp = [&nums1, &nums2](const pair<int, int> & a, const pair<int, int> & b) {
+            return nums1[a.first] + nums2[a.second] > nums1[b.first] + nums2[b.second];
+        };
+
+        int m = nums1.size();
+        int n = nums2.size();
+        vector<vector<int>> ans;   
+        priority_queue<pair<int, int>, vector<pair<int, int>>, decltype(cmp)> pq(cmp);
+        for (int i = 0; i < min(k, m); i++) {
+            pq.emplace(i, 0);
+        }
+        while (k-- > 0 && !pq.empty()) {
+            auto [x, y] = pq.top(); 
+            pq.pop();
+            ans.emplace_back(initializer_list<int>{nums1[x], nums2[y]});
+            if (y + 1 < n) {
+                pq.emplace(x, y + 1);
+            }
+        }
+
+        return ans;
+    }
+};
+```
+
+### 删除有序数组的重复项
+
+你一个有序数组 `nums` ，请你**[ 原地](http://baike.baidu.com/item/原地算法)** 删除重复出现的元素，使得出现次数超过两次的元素**只出现两次** ，返回删除后数组的新长度。
+
+快慢指针法，快指针与上一个元素比较时可能被慢指针覆盖，因此需要用新的变量保存当前重复值
+
+```cpp
+class Solution {
+public:
+    int removeDuplicates(vector<int>& nums) {
+        int cur=0, select=0, count=0, curnum;
+        while(cur<nums.size()) {
+            if(count==0) {
+                nums[select] = nums[cur];
+                curnum = nums[cur];
+                ++cur;
+                ++select;
+                ++count;
+            }
+            else if(count==1) {
+                nums[select] = nums[cur];
+                if(nums[cur] == curnum) {
+                    count++;
+                }
+                else {
+                    curnum = nums[cur];
+                }
+                ++cur;
+                ++select;
+            }
+            else if(count==2) {
+                while(cur<nums.size() && nums[cur]==curnum) ++cur;
+                count = 0;
+            }
+        }
+        return select;
+    }
+};
+```
+
+### 
+
+## 二叉树
+
+### 验证二叉搜索树
+
+给你一个二叉树的根节点 `root` ，判断其是否是一个有效的二叉搜索树。
+
+递归
+
+```cpp
+class Solution {
+public:
+    bool isValidBST(TreeNode* root) {
+        return recur(root, LONG_MIN, LONG_MAX);
+    }
+private:
+    bool recur(TreeNode *node, long leftRoot, long rightRoot) {
+        if(node==nullptr) return true;
+        if(node->val>=rightRoot || node->val<=leftRoot) return false;
+        return recur(node->left, leftRoot, node->val) && recur(node->right, node->val, rightRoot);
+    }
+};
+```
+
+中序遍历，即二叉搜索树的中序遍历一定是升序排列
+
+```cpp
+class Solution {
+public:
+    bool isValidBST(TreeNode* root) {
+        stack<TreeNode*> stack;
+        long long inorder = (long long)INT_MIN - 1;
+
+        while (!stack.empty() || root != nullptr) {
+            while (root != nullptr) {
+                stack.push(root);
+                root = root -> left;
+            }
+            root = stack.top();
+            stack.pop();
+            // 如果中序遍历得到的节点的值小于等于前一个 inorder，说明不是二叉搜索树
+            if (root -> val <= inorder) {
+                return false;
+            }
+            inorder = root -> val;
+            root = root -> right;
+        }
+        return true;
     }
 };
 ```
@@ -308,6 +624,123 @@ public:
     }
 };
 ```
+
+### 二叉树最近公共祖先
+
+dfs+回溯
+
+```cpp
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode(int x) : val(x), left(NULL), right(NULL) {}
+ * };
+ */
+class Solution {
+public:
+    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+        if(root==nullptr || root==p || root==q) {
+            return root;
+        }
+        TreeNode* left = lowestCommonAncestor(root->left, p, q);
+        TreeNode* right = lowestCommonAncestor(root->right, p, q);
+
+        if(left && right) return root;
+        if(left==nullptr) return right;
+        if(right==nullptr) return left;
+        return nullptr;
+    }
+};
+```
+
+### 推理二叉树
+
+通过前序遍历和中序遍历构建二叉树
+
+个人方法：
+
+```cpp
+class Solution {
+public:
+    TreeNode* deduceTree(vector<int>& preorder, vector<int>& inorder) {
+        int p=0, i1=0, i2=inorder.size();
+        return recur(preorder, inorder, p, i1, i2);
+    }
+private:
+    TreeNode* recur(vector<int>& preorder, vector<int>& inorder, int &p, int i1, int i2) {
+        if(i1>=i2 || p>=preorder.size()) return nullptr;
+        TreeNode* cur = new TreeNode(preorder[p]);
+        int mid=0;
+        for(int j=i1; j<i2; ++j) {
+            if(preorder[p]==inorder[j]) {
+                mid=j;
+                break;
+            }
+        }
+        ++p;
+        cur->left=recur(preorder, inorder, p, i1, mid);
+        cur->right=recur(preorder, inorder, p, mid+1, i2);
+        return cur;
+    }
+};
+```
+
+k神，使用哈希表快速定位索引：
+
+```cpp
+class Solution {
+public:
+    TreeNode* deduceTree(vector<int>& preorder, vector<int>& inorder) {
+        this->preorder = preorder;
+        for(int i = 0; i < inorder.size(); i++)
+            hmap[inorder[i]] = i;
+        return recur(0, 0, inorder.size() - 1);
+    }
+private:
+    vector<int> preorder;
+    unordered_map<int, int> hmap;
+    TreeNode* recur(int root, int left, int right) { 
+        if(left > right) return nullptr;                        // 递归终止
+        TreeNode* node = new TreeNode(preorder[root]);          // 建立根节点
+        int i = hmap[preorder[root]];                           // 划分根节点、左子树、右子树
+        node->left = recur(root + 1, left, i - 1);              // 开启左子树递归
+        node->right = recur(root + i - left + 1, i + 1, right); // 开启右子树递归
+        return node;                                            // 回溯返回根节点
+    }
+};
+```
+
+### 验证二叉搜索树的后序遍历序列
+
+k神，辅助单调栈，从后往前遍历
+
+节点的右子树元素必须小于该节点的父节点
+
+```cpp
+class Solution {
+public:
+    bool verifyTreeOrder(vector<int>& postorder) {
+        int root=INT_MAX;
+        stack<int> s;
+
+        for(int j=postorder.size()-1; j>=0; --j) {
+            if(postorder[j]>=root) return false;
+            while(!s.empty() && postorder[j]<s.top()) {
+                root = s.top();
+                s.pop();
+            }
+            s.push(postorder[j]);
+        }
+
+        return true;
+    }
+};
+```
+
+## DFS&BFS
 
 ### 字母迷宫
 
@@ -398,91 +831,7 @@ public:
 };
 ```
 
-### 二叉树最近公共祖先
-
-```cpp
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode(int x) : val(x), left(NULL), right(NULL) {}
- * };
- */
-class Solution {
-public:
-    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
-        if(root==nullptr || root==p || root==q) {
-            return root;
-        }
-        TreeNode* left = lowestCommonAncestor(root->left, p, q);
-        TreeNode* right = lowestCommonAncestor(root->right, p, q);
-
-        if(left && right) return root;
-        if(left==nullptr) return right;
-        if(right==nullptr) return left;
-        return nullptr;
-    }
-};
-```
-
-### 推理二叉树
-
-通过前序遍历和中序遍历构建二叉树
-
-个人方法：
-
-```cpp
-class Solution {
-public:
-    TreeNode* deduceTree(vector<int>& preorder, vector<int>& inorder) {
-        int p=0, i1=0, i2=inorder.size();
-        return recur(preorder, inorder, p, i1, i2);
-    }
-private:
-    TreeNode* recur(vector<int>& preorder, vector<int>& inorder, int &p, int i1, int i2) {
-        if(i1>=i2 || p>=preorder.size()) return nullptr;
-        TreeNode* cur = new TreeNode(preorder[p]);
-        int mid=0;
-        for(int j=i1; j<i2; ++j) {
-            if(preorder[p]==inorder[j]) {
-                mid=j;
-                break;
-            }
-        }
-        ++p;
-        cur->left=recur(preorder, inorder, p, i1, mid);
-        cur->right=recur(preorder, inorder, p, mid+1, i2);
-        return cur;
-    }
-};
-```
-
-k神，使用哈希表快速定位索引：
-
-```cpp
-class Solution {
-public:
-    TreeNode* deduceTree(vector<int>& preorder, vector<int>& inorder) {
-        this->preorder = preorder;
-        for(int i = 0; i < inorder.size(); i++)
-            hmap[inorder[i]] = i;
-        return recur(0, 0, inorder.size() - 1);
-    }
-private:
-    vector<int> preorder;
-    unordered_map<int, int> hmap;
-    TreeNode* recur(int root, int left, int right) { 
-        if(left > right) return nullptr;                        // 递归终止
-        TreeNode* node = new TreeNode(preorder[root]);          // 建立根节点
-        int i = hmap[preorder[root]];                           // 划分根节点、左子树、右子树
-        node->left = recur(root + 1, left, i - 1);              // 开启左子树递归
-        node->right = recur(root + i - left + 1, i + 1, right); // 开启右子树递归
-        return node;                                            // 回溯返回根节点
-    }
-};
-```
+## 动态规划
 
 ### 给定一个数组和value，需要求其中连续的子数组的和等于value，返回符合条件的子数组的数量
 
@@ -509,188 +858,6 @@ int subarraySumEqualsK(std::vector<int>& nums, int k) {
 
     return count;
 }
-```
-
-### 验证二叉搜索树的后序遍历序列
-
-k神，辅助单调栈，从后往前遍历
-
-节点的右子树元素必须小于该节点的父节点
-
-```cpp
-class Solution {
-public:
-    bool verifyTreeOrder(vector<int>& postorder) {
-        int root=INT_MAX;
-        stack<int> s;
-
-        for(int j=postorder.size()-1; j>=0; --j) {
-            if(postorder[j]>=root) return false;
-            while(!s.empty() && postorder[j]<s.top()) {
-                root = s.top();
-                s.pop();
-            }
-            s.push(postorder[j]);
-        }
-
-        return true;
-    }
-};
-```
-
-### 文物朝代判断
-
-展览馆展出来自 13 个朝代的文物，每排展柜展出 5 个文物。某排文物的摆放情况记录于数组 `places`，其中 `places[i]` 表示处于第 `i` 位文物的所属朝代编号。其中，编号为 0 的朝代表示未知朝代。请判断并返回这排文物的所属朝代编号是否连续（如遇未知朝代可算作连续情况）。
-
-无重复，最大朝代-最小朝代<5
-
-哈希集合
-
-```
-class Solution {
-public:
-    bool checkDynasty(vector<int>& places) {
-        unordered_set<int> repeat;
-        int ma = 0, mi = 14;
-        for(int place : places) {
-            if(place == 0) continue; // 跳过未知朝代
-            ma = max(ma, place); // 最大编号朝代
-            mi = min(mi, place); // 最小编号朝代
-            if(repeat.find(place) != repeat.end()) return false; // 若有重复，提前返回 false
-            repeat.insert(place); // 添加此朝代至 Set
-        }
-        return ma - mi < 5; // 最大编号朝代 - 最小编号朝代 < 5 则连续
-    }
-};
-```
-
-### 库存余量最少的 `cnt` 个商品余量
-
-仓库管理员以数组 `stock` 形式记录商品库存表，其中 `stock[i]` 表示对应商品库存余量。请返回库存余量最少的 `cnt` 个商品余量，返回 **顺序不限**。
-
-快速排序+哨兵选择
-
-```cpp
-class Solution {
-public:
-    vector<int> inventoryManagement(vector<int>& stock, int cnt) {
-        if (cnt >= stock.size()) return stock;
-        return quickSort(stock, cnt, 0, stock.size() - 1);
-    }
-private:
-    vector<int> quickSort(vector<int>& stock, int cnt, int l, int r) {
-        int i = l, j = r;
-        while (i < j) {
-            while (i < j && stock[j] >= stock[l]) j--;
-            while (i < j && stock[i] <= stock[l]) i++;
-            swap(stock[i], stock[j]);
-        }
-        swap(stock[i], stock[l]);
-        if (i > cnt) return quickSort(stock, cnt, l, i - 1);
-        if (i < cnt) return quickSort(stock, cnt, i + 1, r);
-        vector<int> res;
-        res.assign(stock.begin(), stock.begin() + cnt);
-        return res;
-    }
-};
-
-```
-
-### 交易逆序对总数
-
-统计一个数组逆序对的总数
-
-归并排序法，分治思想
-
-```cpp
-class Solution {
-public:
-    int reversePairs(vector<int>& record) {
-        ans = 0;
-        assist.resize(record.size());
-        recur(record, 0, record.size()-1);
-        return ans;
-    }
-private:
-    int ans;
-    vector<int> assist;
-    void recur(vector<int>& record, int left, int right) {
-        if(right<=left) return;
-
-        int mid = left + (right-left)/2;
-        recur(record, left, mid);
-        recur(record, mid+1, right);
-
-        int i=left, j=mid+1;
-        for(int k=left; k<=right; ++k) {
-            if(i>mid) {
-                assist[k] = record[j++];
-            }
-            else if(j>right || record[i]<=record[j]) {
-                assist[k] = record[i++];
-            }
-            else {
-                assist[k] = record[j++];
-                ans += mid-i+1;
-            }
-        }
-        copy(assist.begin()+left, assist.begin()+right+1, record.begin()+left);
-
-        return;
-    }
-};
-```
-
-### 数据流中的中位数
-
-使用最小、最大堆
-
-坑：容器.size()是无符号long
-
-```cpp
-class MedianFinder {
-public:
-    /** initialize your data structure here. */
-    MedianFinder() {
-        maxH.push(INT_MIN);
-        minH.push(INT_MAX);
-    }
-    
-    void addNum(int num) {
-        if(num<=maxH.top()) {
-            maxH.push(num);
-        }
-        else {
-            minH.push(num);
-        }
-        if(maxH.size()>minH.size()+1) {
-            minH.push(maxH.top());
-            maxH.pop();
-        }
-        if(minH.size()>maxH.size()+1) {
-            maxH.push(minH.top());
-            minH.pop();
-        }
-
-        return;
-    }
-    
-    double findMedian() {
-        if(maxH.size()!=minH.size()) return maxH.size()>minH.size()? maxH.top() : minH.top();
-        return (minH.top()+maxH.top())/2.0;
-
-    }
-private:
-    priority_queue<int> maxH;
-    priority_queue<int, vector<int>, greater<int>> minH;
-};
-
-/**
- * Your MedianFinder object will be instantiated and called as such:
- * MedianFinder* obj = new MedianFinder();
- * obj->addNum(num);
- * double param_2 = obj->findMedian();
- */
 ```
 
 ### 丑数
@@ -742,6 +909,119 @@ public:
     }
 };
 ```
+
+### 按规则统计计算结果
+
+为了深入了解这些生物群体的生态特征，你们进行了大量的实地观察和数据采集。数组 `arrayA` 记录了各个生物群体数量数据，其中 `arrayA[i]` 表示第 `i` 个生物群体的数量。请返回一个数组 `arrayB`，该数组为基于数组 `arrayA` 中的数据计算得出的结果，其中 `arrayB[i]` 表示将第 `i` 个生物群体的数量从总体中排除后的其他数量的乘积。
+
+本质还是dp
+
+前缀积+后缀积
+
+```cpp
+class Solution {
+public:
+    vector<int> statisticalResult(vector<int>& arrayA) {
+        vector<int> ans(arrayA.size(), 1);
+        int tmp=1;
+        for(int i=1; i<arrayA.size(); ++i) {
+            tmp*=arrayA[i-1];
+            ans[i] = tmp;
+        }
+
+        tmp=1;
+        for(int i=arrayA.size()-2; i>=0; --i) {
+            tmp*=arrayA[i+1];
+            ans[i] *= tmp;
+        }
+
+        return ans;
+    }
+};
+```
+
+### 单词拆分
+
+给你一个字符串 `s` 和一个字符串列表 `wordDict` 作为字典。如果可以利用字典中出现的一个或多个单词拼接出 `s` 则返回 `true`。
+
+动态规划+哈希集合
+
+```cpp
+class Solution {
+public:
+    bool wordBreak(string s, vector<string>& wordDict) {
+        unordered_set<string> dic;
+        for(auto ele : wordDict) {
+            dic.insert(ele);
+        }
+
+        vector<bool> dp(s.size(), false);
+        for(int i=0; i<s.size(); ++i) {
+            for(int j=0; j<i; ++j) {
+                if(dp[j] && dic.find(s.substr(j+1, i-j))!=dic.end()) {
+                    dp[i]=true;
+                    break;
+                }
+            }
+            if(dic.find(s.substr(0, i+1))!=dic.end()) {
+                dp[i]=true;
+            }
+        }
+
+        return dp[s.size()-1];
+        
+    }
+};
+```
+
+## 分治
+
+### 交易逆序对总数
+
+统计一个数组逆序对的总数
+
+归并排序法，分治思想
+
+```cpp
+class Solution {
+public:
+    int reversePairs(vector<int>& record) {
+        ans = 0;
+        assist.resize(record.size());
+        recur(record, 0, record.size()-1);
+        return ans;
+    }
+private:
+    int ans;
+    vector<int> assist;
+    void recur(vector<int>& record, int left, int right) {
+        if(right<=left) return;
+
+        int mid = left + (right-left)/2;
+        recur(record, left, mid);
+        recur(record, mid+1, right);
+
+        int i=left, j=mid+1;
+        for(int k=left; k<=right; ++k) {
+            if(i>mid) {
+                assist[k] = record[j++];
+            }
+            else if(j>right || record[i]<=record[j]) {
+                assist[k] = record[i++];
+            }
+            else {
+                assist[k] = record[j++];
+                ans += mid-i+1;
+            }
+        }
+        copy(assist.begin()+left, assist.begin()+right+1, record.begin()+left);
+
+        return;
+    }
+};
+```
+
+## 位运算&数学
 
 ### 位运算求和
 
@@ -847,34 +1127,6 @@ public:
 };
 ```
 
-### 按规则统计计算结果
-
-本质还是dp
-
-前缀积+后缀积
-
-```cpp
-class Solution {
-public:
-    vector<int> statisticalResult(vector<int>& arrayA) {
-        vector<int> ans(arrayA.size(), 1);
-        int tmp=1;
-        for(int i=1; i<arrayA.size(); ++i) {
-            tmp*=arrayA[i-1];
-            ans[i] = tmp;
-        }
-
-        tmp=1;
-        for(int i=arrayA.size()-2; i>=0; --i) {
-            tmp*=arrayA[i+1];
-            ans[i] *= tmp;
-        }
-
-        return ans;
-    }
-};
-```
-
 ### 砍竹子2
 
 现需要将一根长为正整数 `bamboo_len` 的竹子砍为若干段，每段长度均为 **正整数**。请返回每段竹子长度的 **最大乘积** 是多少。
@@ -916,39 +1168,6 @@ public:
 };
 ```
 
-### 文件组合
-
-待传输文件被切分成多个部分，按照原排列顺序，每部分文件编号均为一个 **正整数**（至少含有两个文件）。传输要求为：连续文件编号总和为接收方指定数字 `target` 的所有文件。请返回所有符合该要求的文件传输组合列表。
-
-**注意**，返回时需遵循以下规则：
-
-- 每种组合按照文件编号 **升序** 排列；
-- 不同组合按照第一个文件编号 **升序** 排列。
-
-```cpp
-class Solution {
-public:
-    vector<vector<int>> fileCombination(int target) {
-        int left=1, right=2, tmp=3;
-        vector<vector<int>> ans;
-        while(left<right) {
-            if(tmp<target) tmp+=(++right);
-            else if(tmp>target) tmp-=(left++);
-            else {
-                vector<int> line;
-                for(int i=left; i<=right; ++i) {
-                    line.push_back(i);
-                }
-                ans.push_back(line);
-                tmp+=(++right);
-            }
-        }
-
-        return ans;
-    }
-};
-```
-
 ### 破冰游戏
 
 社团共有 `num` 位成员参与破冰游戏，编号为 `0 ~ num-1`。成员们按照编号顺序围绕圆桌而坐。社长抽取一个数字 `target`，从 0 号成员起开始计数，排在第 `target` 位的成员离开圆桌，且成员离开后从下一个成员开始计数。请返回游戏结束时最后一位成员的编号。
@@ -968,112 +1187,3 @@ public:
     }
 };
 ```
-
-### 查找和最小的K对数字
-
-自定义优先级队列
-
-```cpp
-class Solution {
-public:
-    vector<vector<int>> kSmallestPairs(vector<int>& nums1, vector<int>& nums2, int k) {
-        auto cmp = [&nums1, &nums2](const pair<int, int> & a, const pair<int, int> & b) {
-            return nums1[a.first] + nums2[a.second] > nums1[b.first] + nums2[b.second];
-        };
-
-        int m = nums1.size();
-        int n = nums2.size();
-        vector<vector<int>> ans;   
-        priority_queue<pair<int, int>, vector<pair<int, int>>, decltype(cmp)> pq(cmp);
-        for (int i = 0; i < min(k, m); i++) {
-            pq.emplace(i, 0);
-        }
-        while (k-- > 0 && !pq.empty()) {
-            auto [x, y] = pq.top(); 
-            pq.pop();
-            ans.emplace_back(initializer_list<int>{nums1[x], nums2[y]});
-            if (y + 1 < n) {
-                pq.emplace(x, y + 1);
-            }
-        }
-
-        return ans;
-    }
-};
-```
-
-### 删除有序数组的重复项
-
-你一个有序数组 `nums` ，请你**[ 原地](http://baike.baidu.com/item/原地算法)** 删除重复出现的元素，使得出现次数超过两次的元素**只出现两次** ，返回删除后数组的新长度。
-
-快慢指针法，快指针与上一个元素比较时可能被满指针覆盖，因此需要用新的变量保存当前重复值
-
-```cpp
-class Solution {
-public:
-    int removeDuplicates(vector<int>& nums) {
-        int cur=0, select=0, count=0, curnum;
-        while(cur<nums.size()) {
-            if(count==0) {
-                nums[select] = nums[cur];
-                curnum = nums[cur];
-                ++cur;
-                ++select;
-                ++count;
-            }
-            else if(count==1) {
-                nums[select] = nums[cur];
-                if(nums[cur] == curnum) {
-                    count++;
-                }
-                else {
-                    curnum = nums[cur];
-                }
-                ++cur;
-                ++select;
-            }
-            else if(count==2) {
-                while(cur<nums.size() && nums[cur]==curnum) ++cur;
-                count = 0;
-            }
-        }
-        return select;
-    }
-};
-```
-
-### 单词拆分
-
-给你一个字符串 `s` 和一个字符串列表 `wordDict` 作为字典。如果可以利用字典中出现的一个或多个单词拼接出 `s` 则返回 `true`。
-
-动态规划+哈希集合
-
-```cpp
-class Solution {
-public:
-    bool wordBreak(string s, vector<string>& wordDict) {
-        unordered_set<string> dic;
-        for(auto ele : wordDict) {
-            dic.insert(ele);
-        }
-
-        vector<bool> dp(s.size(), false);
-        for(int i=0; i<s.size(); ++i) {
-            for(int j=0; j<i; ++j) {
-                if(dp[j] && dic.find(s.substr(j+1, i-j))!=dic.end()) {
-                    dp[i]=true;
-                    break;
-                }
-            }
-            if(dic.find(s.substr(0, i+1))!=dic.end()) {
-                dp[i]=true;
-            }
-        }
-
-        return dp[s.size()-1];
-        
-    }
-};
-```
-
-
