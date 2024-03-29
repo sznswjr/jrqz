@@ -6,6 +6,7 @@ categories = [
 ]
 toc = true
 draft = false
+featured_image = ""
 +++
 
 ## JRQZ的第一篇博客
