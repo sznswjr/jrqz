@@ -17,4 +17,4 @@ featured_image = ""
 
 即使如此命运的齿轮也不会停止转动——
 
-![图片](/jrqz/img/jrqz/laiwei.jpg)
+![图片](/img/jrqz/laiwei.jpg)
