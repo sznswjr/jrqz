@@ -499,7 +499,203 @@ public:
 };
 ```
 
-### 
+### 排序链表
+
+给你链表的头结点 `head` ，请将其按 **升序** 排列并返回 **排序后的链表** 。
+
+要求时间复杂度nlog(n)，空间复杂度1
+
+方法：自底向上归并排序
+
+个人代码：
+```cpp
+class Solution {
+public:
+    ListNode* sortList(ListNode* head) {
+        if(!head) return nullptr;
+        int len = 0;
+        ListNode* cur = head;
+        while(cur) {
+            cur = cur->next;
+            ++len;
+        }
+
+        int subLen = 1;
+        ListNode* dummyHead = new ListNode(-1, head);
+        for(;subLen<=len-1; subLen<<=1) {
+            ListNode *pre=dummyHead, *a, *b;
+            while(pre->next) {
+                a = pre->next;
+                b = pre->next;
+                for(int i=0; i<subLen; ++i) {
+                    if(!b) break;
+                    b = b->next;
+                }
+                ListNode *nextN = b;
+                for(int i=0; i<subLen; ++i) {
+                    if(!nextN) break;
+                    nextN = nextN->next;
+                }
+
+                int cntA=0, cntB=0;
+                for(int i=0; i<2*subLen; ++i) {
+                    if(!a && !b || cntA==subLen && !b) break;
+                    if(cntA==subLen || (cntB<subLen && b && b->val<a->val)) {
+                        pre->next = b;
+                        pre = pre->next;
+                        b = b->next;
+                        cntB++;
+                    }
+                    else {
+                        pre->next = a;
+                        pre = pre->next;
+                        a = a->next;
+                        cntA++;
+                    }
+                }
+                pre->next = nextN;
+            }
+        }
+
+        return dummyHead->next;
+    }
+};
+```
+
+分割链表，代码更易读：
+```cpp
+#include <iostream>
+
+struct ListNode {
+    int val;
+    ListNode *next;
+    ListNode(int x) : val(x), next(nullptr) {}
+};
+
+// 合并两个子链表
+ListNode* merge(ListNode* l1, ListNode* l2) {
+    ListNode dummyHead(0);
+    ListNode* ptr = &dummyHead;
+    while (l1 && l2) {
+        if (l1->val < l2->val) {
+            ptr->next = l1;
+            l1 = l1->next;
+        } else {
+            ptr->next = l2;
+            l2 = l2->next;
+        }
+        ptr = ptr->next;
+    }
+    ptr->next = l1 ? l1 : l2;
+    return dummyHead.next;
+}
+
+// 自底向上归并排序
+ListNode* sortList(ListNode* head) {
+    if (!head || !head->next) return head;
+
+    // 计算链表长度
+    ListNode* cur = head;
+    int length = 0;
+    while (cur) {
+        length++;
+        cur = cur->next;
+    }
+
+    ListNode dummyHead(0);
+    dummyHead.next = head;
+    ListNode *left, *right, *tail;
+    for (int size = 1; size < length; size <<= 1) {
+        cur = dummyHead.next; // 每次大循环后重新开始
+        tail = &dummyHead;
+        while (cur) {
+            left = cur;
+            right = split(left, size); // 分割得到右半部分的开始
+            cur = split(right, size); // 更新cur为下一对要合并链表的开始
+            tail = merge(left, right, tail); // 合并链表，并更新tail
+        }
+    }
+    return dummyHead.next;
+}
+
+// 分割链表函数，返回第二部分链表的头节点
+ListNode* split(ListNode* head, int n) {
+    while (--n && head) {
+        head = head->next;
+    }
+    ListNode* rest = head ? head->next : nullptr;
+    if (head) head->next = nullptr;
+    return rest;
+}
+
+// 更新的合并函数，返回合并后链表的尾部
+ListNode* merge(ListNode* l1, ListNode* l2, ListNode* head) {
+    ListNode* cur = head;
+    while (l1 && l2) {
+        if (l1->val < l2->val) {
+            cur->next = l1;
+            l1 = l1->next;
+        } else {
+            cur->next = l2;
+            l2 = l2->next;
+        }
+        cur = cur->next;
+    }
+    cur->next = l1 ? l1 : l2;
+    while (cur->next) cur = cur->next; // 移动到合并后链表的尾部
+    return cur;
+}
+
+// 主函数用于演示
+int main() {
+    // 示例：创建并排序链表
+    // 注意：具体的创建链表过程在此略过，假设有一个链表head
+    ListNode* sorted = sortList(head);
+    // 打印排序后的链表...
+    return 0;
+}
+
+```
+
+### 移掉K位数字
+
+给你一个以字符串表示的非负整数 `num` 和一个整数 `k` ，移除这个数中的 `k` 位数字，使得剩下的数字最小。请你以字符串形式返回这个最小的数字。
+
+维护一个单调非增栈，栈中元素为保留的数字
+
+```cpp
+class Solution {
+public:
+    string removeKdigits(string num, int k) {
+        deque<char> dq;
+        dq.push_back(num[0]);
+        int delCnt=0, curIndex=1;
+        while(curIndex<num.size()) {
+            while(!dq.empty() && num[curIndex]<dq.back() && delCnt<k) {
+                delCnt++;
+                dq.pop_back();
+            }
+            dq.push_back(num[curIndex]);
+            curIndex++;
+        }
+        while(delCnt<k) {
+            delCnt++;
+            dq.pop_back();
+        }
+
+        string ans;
+        while(!dq.empty() && dq.front()=='0') dq.pop_front();
+        while(!dq.empty()) {
+            ans += dq.front();
+            dq.pop_front();
+        }
+
+        return ans.size()==0? "0":ans;
+    }
+};
+```
+
+
 
 ## 二叉树
 
