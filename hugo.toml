@@ -40,6 +40,8 @@ enableRobotsTXT = true
   background_color_class = "bg-moon-gray"
   recent_posts_number = 3
 
+  images = ['/img/jrqz/logo.webp']
+
 [[params.ananke_socials]]
 name = "gitlab"
 url = "https://gitlab.com/sznswjr/"
