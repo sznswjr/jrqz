@@ -49,3 +49,6 @@ url = "https://gitlab.com/sznswjr/"
 [[params.ananke_socials]]
 name = "bilibili"
 url = "https://space.bilibili.com/244100184"
+
+[markup.goldmark.renderer]
+unsafe = true
