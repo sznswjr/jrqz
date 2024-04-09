@@ -1211,6 +1211,154 @@ private:
 };
 ```
 
+### 拼接最大数
+
+给你两个整数数组 `nums1` 和 `nums2`，它们的长度分别为 `m` 和 `n`。数组 `nums1` 和 `nums2` 分别代表两个数各位上的数字。同时你也会得到一个整数 `k`。
+
+请你利用这两个数组中的数字中创建一个长度为 `k <= m + n` 的最大数，在这个必须保留来自同一数组的数字的相对顺序。
+
+返回代表答案的长度为 `k` 的数组。
+
+ 
+
+**示例 1：**
+
+```
+输入：nums1 = [3,4,6,5], nums2 = [9,1,2,5,8,3], k = 5
+输出：[9,8,6,5,3]
+```
+
+**示例 2：**
+
+```
+输入：nums1 = [6,7], nums2 = [6,0,4], k = 5
+输出：[6,7,6,0,4]
+```
+
+**示例 3：**
+
+```
+输入：nums1 = [3,9], nums2 = [8,9], k = 3
+输出：[9,8,9]
+```
+
+高难题，单调栈+分治，合并操作实现
+
+cpp是真不好写
+
+```cpp
+class Solution {
+public:
+    vector<int> maxNumber(vector<int>& nums1, vector<int>& nums2, int k) {
+        vector<int> ans;
+        int min_k = k - min(k, (int)nums2.size()), max_k = min(k, (int)nums1.size());
+        for(int i=min_k; i<=max_k; ++i) {
+            vector<int> a1 = maxOfOne(nums1, i);
+            vector<int> a2 = maxOfOne(nums2, k-i);
+            vector<int> merged = merge(a1, a2);
+            ans = greatorV(ans, merged);
+        }
+
+        return ans;
+    }
+private:
+    vector<int> maxOfOne(vector<int>& nums, int k) {
+        if(k==0) return {};
+        vector<int> ans(k);
+        stack<int> s;
+        int cnt=0, pop_num=nums.size()-k;
+        for(auto ele : nums) {
+            while(cnt<pop_num && !s.empty() && ele>s.top()) {
+                s.pop();
+                cnt++;
+            }
+            s.push(ele);
+        }
+        while(cnt<pop_num) {
+            s.pop();
+            cnt++;
+        }
+
+        for(int i=k-1; i>=0; --i) {
+            ans[i] = s.top();
+            s.pop();
+        }
+        cout<<"k="<<k<<endl;
+        copy(ans.begin(), ans.end(), ostream_iterator<int>(cout, " "));
+        cout<<endl;
+        return ans;
+    }
+
+    vector<int> merge(vector<int>& a1, vector<int>& a2) {
+        int len1=a1.size(), len2=a2.size();
+        vector<int> ans;
+
+        int p1=0, p2=0;
+        while(p1<len1 || p2<len2) {
+            if(p1==len1) {
+                ans.push_back(a2[p2]);
+                ++p2;
+            }
+            else if(p2==len2) {
+                ans.push_back(a1[p1]);
+                ++p1;
+            }
+            else if(a1[p1]>a2[p2]) {
+                ans.push_back(a1[p1]);
+                ++p1;
+            }
+            else if(a1[p1]<a2[p2]){
+                ans.push_back(a2[p2]);
+                ++p2;
+            }
+            else {
+                bool flag = whichBigger(a1, a2, p1, p2);
+                if(flag) {
+                    ans.push_back(a1[p1]);
+                    ++p1;
+                }
+                else {
+                    ans.push_back(a2[p2]);
+                    ++p2;
+                }
+            }
+        } 
+        return ans;
+    }
+
+    bool whichBigger(vector<int>& a1, vector<int>& a2, int p1, int p2) {
+        int cur = a1[p1];
+        while(p1<a1.size() && p2<a2.size()) {
+            if(a1[p1]>a2[p2]) return true;
+            if(a1[p1]<a2[p2]) return false;
+            ++p1;
+            ++p2;
+        }
+
+        if(p1==a1.size()) return false;
+        else return true;
+    }
+
+    vector<int> greatorV(vector<int>& a1, vector<int>& a2) {
+        if(a1.size()==0) return a2;
+        int len = a1.size();
+        for(int i=0; i<len; ++i) {
+            if(a1[i]>a2[i]) return a1;
+            if(a1[i]<a2[i]) return a2;
+        }
+
+        return a1;
+    }
+
+
+
+};
+```
+
+
+
+
+
 ## 位运算&数学
 
 ### 位运算求和
