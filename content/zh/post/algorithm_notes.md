@@ -4,6 +4,7 @@ date = 2024-03-27T21:10:39+08:00
 draft = false
 featured_image = ""
 toc = true
+post_content_classes = "BlinkMacSystemFont bg-near-white"
 +++
 
 ##  C++数据结构用法
