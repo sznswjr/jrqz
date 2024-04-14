@@ -3,7 +3,7 @@
 # baseURL = 'https://sznswjr.gitlab.io/jrqz/'
 baseURL = 'http://jrqz-wu.com/'
 languageCode = 'zh-cn'
-title = 'JRQZ的空间'
+title = 'JRQZ'
 theme = 'ananke'
 
 resourceDir = "../resources"
