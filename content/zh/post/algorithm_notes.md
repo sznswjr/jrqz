@@ -52,6 +52,29 @@ string substr(size_t pos = 0, size_t len = npos) const;
 
 ## 链表&数组
 
+### 存在重复元素II
+
+给你一个整数数组 `nums` 和一个整数 `k` ，判断数组中是否存在两个 **不同的索引** `i` 和 `j` ，满足 `nums[i] == nums[j]` 且 `abs(i - j) <= k` 。如果存在，返回 `true` ；否则，返回 `false` 。
+
+滑动窗口+哈希集合，非常巧妙
+
+```cpp
+class Solution {
+public:
+    bool containsNearbyDuplicate(vector<int>& nums, int k) {
+        unordered_map<int, int> um;
+        for(int i=0; i<nums.size(); ++i) {
+            if(um.find(nums[i])!=um.end() && i-um[nums[i]]<=k) return true;
+            um[nums[i]]=i;
+        }
+
+        return false;
+    }
+};
+```
+
+
+
 ### 长度最小的子数组
 
 给定一个含有 `n` 个正整数的数组和一个正整数 `target` **。**
