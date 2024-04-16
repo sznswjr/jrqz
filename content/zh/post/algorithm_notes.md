@@ -9,6 +9,27 @@ post_content_classes = "BlinkMacSystemFont bg-near-white"
 
 ##  C++数据结构用法
 
+### 二分查找
+
+C++ 标准库中提供了几个用于二分查找的函数，这些函数都定义在 `<algorithm>` 头文件中。这些函数的前提是操作的区间必须是有序的。下面是C++中常用的几个二分查找相关的函数：
+
+1. **`std::binary_search`**:
+   - 这个函数用来判断一个给定的值是否存在于有序序列中。
+   - 函数原型通常是：`bool binary_search(ForwardIt first, ForwardIt last, const T& value)`
+   - 返回值是一个布尔值，如果找到指定元素则返回 `true`，否则返回 `false`。
+2. **`std::lower_bound`**:
+   - 用于找到一个范围内第一个不小于（大于等于）给定值的元素。
+   - 函数原型：`ForwardIt lower_bound(ForwardIt first, ForwardIt last, const T& value)`
+   - 返回一个迭代器，指向找到的元素。如果所有元素都小于给定值，则返回 `last`。
+3. **`std::upper_bound`**:
+   - 查找第一个大于指定值的元素。
+   - 函数原型：`ForwardIt upper_bound(ForwardIt first, ForwardIt last, const T& value)`
+   - 返回一个迭代器，指向第一个大于指定值的元素。如果没有元素大于指定值，则返回 `last`。
+4. **`std::equal_range`**:
+   - 同时返回 `lower_bound` 和 `upper_bound` 的结果。
+   - 函数原型：`pair<ForwardIt, ForwardIt> equal_range(ForwardIt first, ForwardIt last, const T& value)`
+   - 返回一对迭代器，第一个迭代器指向第一个不小于给定值的元素，第二个迭代器指向第一个大于给定值的元素。
+
 ### Lambda 表达式
 
 Lambda 表达式的基本语法如下：
