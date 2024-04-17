@@ -9,6 +9,11 @@ post_content_classes = "BlinkMacSystemFont bg-near-white"
 
 ##  C++数据结构用法
 
+通用头文件：
+```cpp
+#include <bits/stdc++.h>
+```
+
 ### 二分查找
 
 C++ 标准库中提供了几个用于二分查找的函数，这些函数都定义在 `<algorithm>` 头文件中。这些函数的前提是操作的区间必须是有序的。下面是C++中常用的几个二分查找相关的函数：
