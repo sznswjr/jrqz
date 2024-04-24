@@ -78,6 +78,102 @@ string substr(size_t pos = 0, size_t len = npos) const;
 
 ## 链表&数组
 
+### 最小区间
+
+你有 `k` 个 **非递减排列** 的整数列表。找到一个 **最小** 区间，使得 `k` 个列表中的每个列表至少有一个数包含在其中。
+
+我们定义如果 `b-a < d-c` 或者在 `b-a == d-c` 时 `a < c`，则区间 `[a,b]` 比 `[c,d]` 小。
+
+贪心+最小堆，对于取出的k个数的最小值，其余k-1个数在对应的列表中为大于该最小值的第一个数（贪心）；
+
+```cpp
+class Solution {
+public:
+    vector<int> smallestRange(vector<vector<int>>& nums) {
+        int k=nums.size();
+        vector<int> ans(2, 0);
+        if(k==0) return ans;
+
+        vector<int> ptrs(k, 0);
+        priority_queue<int, vector<int>, greater<int>> pq;
+        int maxNum=INT_MIN;
+        for(int i=0; i<k; ++i) {
+            maxNum = max(maxNum, nums[i][ptrs[i]]);
+            pq.push(nums[i][ptrs[i]]);
+        }
+        ans[0]=pq.top();
+        ans[1]=maxNum;
+
+        while(true) {
+            int tmp=pq.top();
+            while(!pq.empty() && pq.top()==tmp) pq.pop();
+            
+            bool endC=false;
+            for(int i=0; i<k; ++i) {
+                if(nums[i][ptrs[i]]==tmp) {
+                    ptrs[i]++;
+                    if(ptrs[i]>=nums[i].size()) {
+                        endC=true;
+                        break;
+                    }
+                    maxNum = max(maxNum, nums[i][ptrs[i]]);
+                    pq.push(nums[i][ptrs[i]]);
+                }
+            }
+            if(endC) break;
+
+            int minNum=pq.top();
+            if(maxNum-minNum<ans[1]-ans[0]) {
+                ans={minNum, maxNum};
+            }
+        }
+
+        return ans;
+    }
+};
+```
+
+改进：最小堆中存储数组索引，省去内循环：
+
+```cpp
+class Solution {
+public:
+    vector<int> smallestRange(vector<vector<int>>& nums) {
+        int rangeLeft = 0, rangeRight = INT_MAX;
+        int size = nums.size();
+        vector<int> next(size);
+        
+        auto cmp = [&](const int& u, const int& v) {
+            return nums[u][next[u]] > nums[v][next[v]];
+        };
+        priority_queue<int, vector<int>, decltype(cmp)> pq(cmp);
+        int minValue = 0, maxValue = INT_MIN;
+        for (int i = 0; i < size; ++i) {
+            pq.emplace(i);
+            maxValue = max(maxValue, nums[i][0]);
+        }
+
+        while (true) {
+            int row = pq.top();
+            pq.pop();
+            minValue = nums[row][next[row]];
+            if (maxValue - minValue < rangeRight - rangeLeft) {
+                rangeLeft = minValue;
+                rangeRight = maxValue;
+            }
+            if (next[row] == nums[row].size() - 1) {
+                break;
+            }
+            ++next[row];
+            maxValue = max(maxValue, nums[row][next[row]]);
+            pq.emplace(row);
+        }
+
+        return {rangeLeft, rangeRight};
+    }
+};
+```
+
 ### 存在重复元素II
 
 给你一个整数数组 `nums` 和一个整数 `k` ，判断数组中是否存在两个 **不同的索引** `i` 和 `j` ，满足 `nums[i] == nums[j]` 且 `abs(i - j) <= k` 。如果存在，返回 `true` ；否则，返回 `false` 。
