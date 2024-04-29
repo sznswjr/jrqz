@@ -114,6 +114,61 @@ string substr(size_t pos = 0, size_t len = npos) const;
 
 ## 链表&数组
 
+### 计算右侧小于当前元素的个数
+
+给你一个整数数组 `nums` ，按要求返回一个新数组 `counts` 。数组 `counts` 有该性质： `counts[i]` 的值是 `nums[i]` 右侧小于 `nums[i]` 的元素的数量。
+
+数据结构：树状数组，可使插入和范围查询的时间复杂度均为O(logN)
+
+节点i的父节点：i+LowestBit(i)
+
+节点i的左兄弟节点：i-LowestBit(i)
+
+参考：
+
+https://leetcode.cn/problems/count-of-smaller-numbers-after-self/solutions/324892/ji-suan-you-ce-xiao-yu-dang-qian-yuan-su-de-ge-s-7/?envType=study-plan-v2&envId=2024-spring-sprint-100
+
+https://blog.csdn.net/TheWayForDream/article/details/118436732
+
+```cpp
+class Solution {
+public:
+    vector<int> countSmaller(vector<int>& nums) {
+        vector<int> ans(nums.size());
+        vector<int> a;
+
+        a.assign(nums.begin(), nums.end());
+        sort(a.begin(), a.end());
+        a.erase(unique(a.begin(), a.end()), a.end());
+
+        vector<int> c(a.size()+1, 0);
+        for(int i=(int)nums.size()-1; i>=0; --i) {
+            int id = lower_bound(a.begin(), a.end(), nums[i]) - a.begin() + 1;
+            int curAns=0, curId=id-1;
+            while(curId>0) {
+                curAns += c[curId];
+                curId -= lowestBit(curId);
+            }
+            ans[i] = curAns;
+
+            curId = id;
+            while(curId<c.size()) {
+                c[curId] += 1;
+                curId += lowestBit(curId);
+            }
+        }
+
+        return ans;
+    }
+private:
+    int lowestBit(int num) {
+        return num & (-num);
+    }
+};
+```
+
+
+
 ### 最小区间
 
 你有 `k` 个 **非递减排列** 的整数列表。找到一个 **最小** 区间，使得 `k` 个列表中的每个列表至少有一个数包含在其中。
