@@ -938,6 +938,45 @@ public:
 
 ## 二叉树
 
+### 二叉树的最大宽度
+
+给你一棵二叉树的根节点 `root` ，返回树的 **最大宽度** 。
+
+树的 **最大宽度** 是所有层中最大的 **宽度** 。
+
+每一层的 **宽度** 被定义为该层最左和最右的非空节点（即，两个端点）之间的长度。将这个二叉树视作与满二叉树结构相同，两端点间会出现一些延伸到这一层的 `null` 节点，这些 `null` 节点也计入长度。
+
+二叉树数组索引+层序遍历
+
+细节：无符号整型保存索引值，避免了溢出问题
+
+```cpp
+class Solution {
+public:
+    int widthOfBinaryTree(TreeNode* root) {
+        unsigned long long res = 1;
+        vector<pair<TreeNode *, unsigned long long>> arr;
+        arr.emplace_back(root, 1L);
+        while (!arr.empty()) {
+            vector<pair<TreeNode *, unsigned long long>> tmp;
+            for (auto &[node, index] : arr) {
+                if (node->left) {
+                    tmp.emplace_back(node->left, index * 2);
+                }
+                if (node->right) {
+                    tmp.emplace_back(node->right, index * 2 + 1);
+                }
+            }
+            res = max(res, arr.back().second - arr[0].second + 1);
+            arr = move(tmp);
+        }
+        return res;
+    }
+};
+```
+
+
+
 ### 验证二叉搜索树
 
 给你一个二叉树的根节点 `root` ，判断其是否是一个有效的二叉搜索树。
