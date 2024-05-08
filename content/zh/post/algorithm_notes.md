@@ -114,6 +114,72 @@ string substr(size_t pos = 0, size_t len = npos) const;
 
 ## 链表&数组
 
+### 可以安排的最多任务数
+
+给你 `n` 个任务和 `m` 个工人。每个任务需要一定的力量值才能完成，需要的力量值保存在下标从 **0** 开始的整数数组 `tasks` 中，第 `i` 个任务需要 `tasks[i]` 的力量才能完成。每个工人的力量值保存在下标从 **0** 开始的整数数组 `workers` 中，第 `j` 个工人的力量值为 `workers[j]` 。每个工人只能完成 **一个** 任务，且力量值需要 **大于等于** 该任务的力量要求值（即 `workers[j] >= tasks[i]` ）。
+
+除此以外，你还有 `pills` 个神奇药丸，可以给 **一个工人的力量值** 增加 `strength` 。你可以决定给哪些工人使用药丸，但每个工人 **最多** 只能使用 **一片** 药丸。
+
+给你下标从 **0** 开始的整数数组`tasks` 和 `workers` 以及两个整数 `pills` 和 `strength` ，请你返回 **最多** 有多少个任务可以被完成。
+
+
+
+参考：
+
+https://leetcode.cn/problems/maximum-number-of-tasks-you-can-assign/solutions/1101831/ni-ke-yi-an-pai-de-zui-duo-ren-wu-shu-mu-p7dm/?envType=study-plan-v2&envId=2024-spring-sprint-100
+
+二分查找+贪心选择工人
+
+判断能否完成k个任务：取最小的k个task，最大的k个工人，从大到小遍历task，如果最大的工人/最小的嗑药工人可以完成该task则删掉这个工人并继续遍历，否则不能完成
+
+二分查找能够完成的最大k
+
+```cpp
+class Solution {
+public:
+    int maxTaskAssign(vector<int>& tasks, vector<int>& workers, int pills, int strength) {
+        int m=tasks.size(), n=workers.size();
+        sort(tasks.begin(), tasks.end());
+        sort(workers.begin(), workers.end());
+
+        int up=min(m, n), l=0, r=up;
+        while(l<=r) {
+            int mid=l+(r-l)/2;
+            if(ifCanFinish(tasks, workers, pills, strength, mid)) {
+                l=mid+1;
+            }
+            else {
+                r=mid-1;
+            }
+        }
+
+        return l-1;
+    }
+private:
+    bool ifCanFinish(vector<int>& tasks, vector<int>& workers, int pills, int strength, int taskNum) {
+        if(taskNum==0) return true;
+        int m=tasks.size(), n=workers.size();
+        multiset<int> ws;
+        for(int i=n-1; i>=n-taskNum; --i) ws.insert(workers[i]);
+
+        for(int i=taskNum-1; i>=0; --i) {
+            int curTask=tasks[i];
+            if(*prev(ws.end())>=curTask) ws.erase(prev(ws.end()));
+            else {
+                if(pills==0) return false;
+                auto it=ws.lower_bound(curTask-strength);
+                if(it==ws.end()) return false;
+                --pills;
+                ws.erase(it);
+            }
+        }
+        return true;
+    }
+};
+```
+
+优化：使用双端队列维护嗑药能完成任务的工人来代替有序集合中的查找过程
+
 ### 计算右侧小于当前元素的个数
 
 给你一个整数数组 `nums` ，按要求返回一个新数组 `counts` 。数组 `counts` 有该性质： `counts[i]` 的值是 `nums[i]` 右侧小于 `nums[i]` 的元素的数量。
