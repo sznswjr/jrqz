@@ -35,6 +35,8 @@ post_content_classes = "BlinkMacSystemFont bg-near-white"
 
 ### 前置知识
 
+该问题本质上是线程同步中的死锁问题，常用线程同步方式有互斥锁、条件变量、信号量法；这里使用信号量的方法
+
 - P-V信号量
 
 经典的死锁问题解决方案，对于信号量m，P(m)检查m是否为0，为0阻塞，否则将其减1，表示占用资源；V(m)将m加1，表示释放资源
@@ -101,4 +103,190 @@ post_content_classes = "BlinkMacSystemFont bg-near-white"
 
 ### 解题思路
 
+由于五位哲学家应相互独立，因此可以创建五个线程分别代表五位哲学家，相互独立（异步），依次编号为0~4。
+
+对于资源（筷子），应该认为这是五种临界资源，而不是一种临界资源。因为每位哲学家只能使用自己面前的两个筷子。同样对五只筷子进行资源编号0~4，并且定义第i位哲学家左侧的筷子编号为i，哲学家右侧的筷子编号为（i+1）%5（这里要注意对编号为0的进行特殊处理）。
+
+临界资源的定义，一次只允许一个线程使用的公共资源。所以当一只筷子被一位哲学家使用时应该加锁。
+
+#### 只允许四个哲学家都拿起同一边的筷子
+
+我们可以只允许四个哲学家都拿起同一边的筷子，这样会保证一位哲学家可以得到两边筷子完成进食，释放临界资源，保证别的哲学家可以进行相应的线程
+
+```
+while(1){
+    think()
+    hungry()
+    p(还可以拿起一边筷子)
+    p(左筷子)
+    p(右筷子)
+    eat()
+    v(左筷子)
+    v(右筷子)
+    v(拿起一边筷子的名额)
+}
+```
+
+#### 只允许一个哲学家一次性那两边的筷子，否则都不拿
+
+采用AND信号量机制，即当一个线程要执行时一次性将所需的资源全部给他，否则不分给他资源。 
+
+```
+while(1){
+	think()
+	hungry()
+	Swait(左筷子，右筷子)
+	eat()
+	Spost(左筷子，右筷子)
+}
+```
+
+很明显，该方法并发性能较低
+
+#### 区分奇数偶数哲学家
+
+区分奇数偶数哲学家，规定奇数号哲学家先拿起他左边的筷子，然后再去拿他右边的筷子，而偶数号的哲学家则相反，这样的话总能保证一个哲学家能获得两根筷子完成进餐，从而释放其所占用的资源
+
+```
+while(1){
+	think(i)
+	hungry(i)
+	if(i % 2 == 0){
+        p(左筷子)
+        p(右筷子)
+        eat()
+        v(右筷子)
+        v(左筷子)
+    }
+    else{
+    	p(右筷子)
+    	p(左筷子)
+        eat()
+        v(左筷子)
+        v(右筷子)
+    }
+}
+```
+
 ### C++实现
+
+#### 只允许四个哲学家都拿起同一边的筷子
+
+```cpp
+#include<semaphore.h>
+class DiningPhilosophers {
+public:
+    DiningPhilosophers() {
+        fork = vector<sem_t>(5);
+        sem_init(&room,0,4);
+        for(int i = 0;i < 5;i++){
+            sem_init(&(fork[i]),0,1);
+        }
+    }
+
+    void wantsToEat(int philosopher,
+                    function<void()> pickLeftFork,
+                    function<void()> pickRightFork,
+                    function<void()> eat,
+                    function<void()> putLeftFork,
+                    function<void()> putRightFork) {
+        sem_wait(&room);
+        sem_wait(&(fork[philosopher]));
+        sem_wait(&(fork[(philosopher+1)%5]));
+        pickLeftFork();
+        pickRightFork();
+        eat();
+        putRightFork();
+        putLeftFork();
+        sem_post(&(fork[(philosopher+1)%5]));
+        sem_post(&(fork[philosopher]));
+        sem_post(&room);
+    }
+    vector<sem_t> fork;
+    sem_t room;
+};
+```
+
+#### 只允许一个哲学家一次性那两边的筷子，否则都不拿
+
+```cpp
+#include<semaphore.h>
+class DiningPhilosophers {
+public:
+    DiningPhilosophers() {
+        fork = vector<sem_t>(5);
+        for(int i = 0;i < 5;i++){
+            sem_init(&(fork[i]),0,1);
+        }
+        sem_init(&mutex,0,1);
+    }
+
+    void wantsToEat(int philosopher,
+                    function<void()> pickLeftFork,
+                    function<void()> pickRightFork,
+                    function<void()> eat,
+                    function<void()> putLeftFork,
+                    function<void()> putRightFork) {
+        sem_wait(&mutex);
+        sem_wait(&(fork[philosopher]));
+        sem_wait(&(fork[(philosopher+1)%5]));
+        pickLeftFork();
+        pickRightFork();
+        sem_post(&mutex);
+        eat();
+        putRightFork();
+        putLeftFork();
+        sem_post(&(fork[(philosopher+1)%5]));
+        sem_post(&(fork[philosopher]));
+    }
+    vector<sem_t> fork;
+    sem_t mutex;
+};
+```
+
+#### 区分奇偶数哲学家
+
+```cpp
+#include<semaphore.h>
+class DiningPhilosophers {
+public:
+    DiningPhilosophers() {
+        fork = vector<sem_t>(5);
+        for(int i = 0;i < 5;i++){
+            sem_init(&(fork[i]),0,1);
+        }
+    }
+
+    void wantsToEat(int philosopher,
+                    function<void()> pickLeftFork,
+                    function<void()> pickRightFork,
+                    function<void()> eat,
+                    function<void()> putLeftFork,
+                    function<void()> putRightFork) {
+        if(philosopher % 2 == 0){
+            sem_wait(&(fork[philosopher]));
+            sem_wait(&(fork[(philosopher+1)%5]));
+            pickLeftFork();
+            pickRightFork();
+            eat();
+            putRightFork();
+            putLeftFork();
+            sem_post(&(fork[(philosopher+1)%5]));
+            sem_post(&(fork[philosopher]));
+        }
+        else{
+            sem_wait(&(fork[(philosopher+1)%5]));
+            sem_wait(&(fork[philosopher]));
+            pickLeftFork();
+            pickRightFork();
+            eat();
+            putRightFork();
+            putLeftFork();
+            sem_post(&(fork[philosopher]));
+            sem_post(&(fork[(philosopher+1)%5]));
+        }
+    }
+    vector<sem_t> fork;
+};
+```
+
