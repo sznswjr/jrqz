@@ -1367,6 +1367,58 @@ public:
 
 ## 动态规划
 
+### 给你一个整数数组 `nums` ，找到其中最长严格递增子序列的长度
+
+dp
+
+```cpp
+int lengthOfLIS(const std::vector<int>& nums) {
+    std::vector<int> tails; // 存储各个长度递增子序列的末尾元素
+
+    for (int num : nums) {
+        // 使用 binary search 找到 num 在 tails 中的位置
+        auto it = std::lower_bound(tails.begin(), tails.end(), num);
+
+        // 如果 num 大于 tails 中的所有元素，添加到 tails 末尾
+        if (it == tails.end()) {
+            tails.push_back(num);
+        } else {
+            // 否则更新 tails 中的元素
+            *it = num;
+        }
+    }
+
+    return tails.size(); // tails 的大小即为最长递增子序列的长度
+}
+```
+
+二分优化
+
+```cpp
+int lengthOfLIS(const std::vector<int>& nums) {
+    std::vector<int> tails; // 存储各个长度递增子序列的末尾元素
+
+    for (int num : nums) {
+        // 使用 binary search 找到 num 在 tails 中的位置
+        auto it = std::lower_bound(tails.begin(), tails.end(), num);
+
+        // 如果 num 大于 tails 中的所有元素，添加到 tails 末尾
+        if (it == tails.end()) {
+            tails.push_back(num);
+        } else {
+            // 否则更新 tails 中的元素
+            *it = num;
+        }
+    }
+
+    return tails.size(); // tails 的大小即为最长递增子序列的长度
+}
+```
+
+精妙之处就在于： 遍历nums拿出来的比我当前tail尾部更小的数，我遇见了就把它换进来，要是后续不能让这些稍小（相较于tail数组的尾部）的变成更长的子序列，那就超不过原先的，我也没有任何损失，但如果长度能超过之前的这些，我前面已经替换完了，随时准备着和你后面的组成更长的，只需要你来加到尾部就ok了
+
+
+
 ### 给定一个数组和value，需要求其中连续的子数组的和等于value，返回符合条件的子数组的数量
 
 dp题，没看出来。。。
