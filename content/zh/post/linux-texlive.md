@@ -1,6 +1,6 @@
 +++
 title = 'linux安装texlive最简单方法'
-date = 2024-10-15T16:06:01+08:00
+date = 2024-10-15T14:06:01+08:00
 draft = false
 featured_image = ""
 toc = true
@@ -29,6 +29,8 @@ docker run -it --name latex texlive/texlive:latest /bin/bash
 vs code安装Dev Containers扩展，左下角点击远程环境，选择Attach to running Container，打开工作目录即可
 
 方法2：容器开放ssh供远程链接
+
+注：下面方法相当于重新基于镜像启动了一个新容器
 
 ```
 docker run -d -it -p 36001:22 --name latex texlive/texlive:latest /bin/bash
